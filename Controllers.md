@@ -181,7 +181,9 @@ public class FooController{
 ```
 
 That is an `APIController` working and as you have seen there is a `method` in the `@Path`, as you can imagine it can be GET, POST, DELETE or whatever you want it to be.
+
 There is probably a question here, and that is, how do I make an AJAX request if there is no server? Well, there is a special way to do it, you have to use the app:// schema instead of http://, so for example, using the fetch syntax we can do the following request:
+
 `fetch("app://path/noParams/foo").then(...)`
 
 ### More details
