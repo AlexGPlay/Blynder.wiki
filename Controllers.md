@@ -40,7 +40,7 @@ public class FooController{
   }
 
   @Path("/path/params")
-  public void fooPath1(Response response){
+  public void fooPath2(Response response){
     ...
   }
 
@@ -74,11 +74,91 @@ public class FooController{
   }
 
   @Path("/path/params")
-  public void fooPath1(Response response){
+  public void fooPath2(Response response){
     response.response("file.html");
   }
 
 }
 ```
 
-Both of them work good, you can use whatever you prefer, all the Response methods return the Response instance so you can chain the methods or return the return of any method.
+Both of them work good, you can use whatever you prefer, all the Response methods return the Response instance so you can chain the methods or return the return of any method. 
+
+### Getting request data
+Now we need data to work with. There are different things that we can do, we can create URLs with segments and we can get the query params from the URL. How do we do this?
+Well, there are two new things here, the Request object holds all the data we need, the method that was used, the URL, the headers, the params and body. We can ask for that in the method params as we did with the Response.
+
+```java
+@Controller
+public class FooController{
+
+  @Path("/path/noParams")
+  public Response fooPath(Request request){
+    Response response = new Response();
+    return response.response(new JPanel());
+  }
+
+}
+```
+
+That is one way of getting the request, but we can do another thing. Imagine that there is a request to /path/noParams?param=test, there are two ways of getting the value of test. The first one is using the Request object.
+
+```java
+@Controller
+public class FooController{
+
+  @Path("/path/noParams")
+  public Response fooPath(Request request){
+    Response response = new Response();
+    String param = request.getParams().get("param");
+    return response.response(new JPanel());
+  }
+
+}
+```
+
+That is one way of doing it, but there is another way that may be useful if you don't want all the Request object, for this other method we are introducing the @PathVariable annotaion. It is used this way:
+
+```java
+@Controller
+public class FooController{
+
+  @Path("/path/noParams")
+  public Response fooPath(@PathVariable String param){
+    Response response = new Response();
+    return response.response(new JPanel());
+  }
+
+}
+```
+
+In that case we have now the param value in that variable. But there is a problem here, java compiles the code differently depending on some options, in order to get rid of this problem there is a param that can be given to the @PathVariable annotation, I recommend using it.
+
+```java
+@Controller
+public class FooController{
+
+  @Path("/path/noParams")
+  public Response fooPath(@PathVariable(name="param") String param){
+    Response response = new Response();
+    return response.response(new JPanel());
+  }
+
+}
+```
+
+Now it is perfect, it will extract the param variable from the query params, and now, how do I use segments? Well, it is easy, you have to introduce some curly brackets surrounding the variable you want to have there, lets get an example for a better explanation.
+
+```java
+@Controller
+public class FooController{
+
+  @Path("/path/noParams/{name}")
+  public Response fooPath(@PathVariable(name="param") String param, @PathVariable(name="name") String name){
+    Response response = new Response();
+    return response.response(new JPanel());
+  }
+
+}
+```
+
+As you can see there, we now have a path that answers to /path/noParams/{name}, that name can be anything and that will be stored as PathVariable, that data can be retrieved from the Request object or using the @PathVariable syntax.
