@@ -162,3 +162,30 @@ public class FooController{
 ```
 
 As you can see there, we now have a path that answers to /path/noParams/{name}, that name can be anything and that will be stored as PathVariable, that data can be retrieved from the Request object or using the @PathVariable syntax.
+
+### API Controllers
+There are another type of Controllers in the project, those are ApiControllers, this controllers doesn't render anything, the Response they fill will return a String. Well... what is the utility of this? There are times where you just want to do some logic in the back and not render the view, for example, in an AJAX call. In that case you want to send some data to the back, do some operations and return a response to the same view. So now we have this APIControllers that can do that, but there is one more thing, the @Path annotation holds another value, the path method. When you dont specify it it gets GET as default but you can set it. Lets see an example.
+
+```java
+@ApiController
+public class FooController{
+
+  @Path("/path/noParams/{name}", method="GET")
+  public Response fooPath(@PathVariable(name="param") String param, @PathVariable(name="name") String name){
+    Response response = new Response();
+    ...
+    return response.response("OK");
+  }
+
+}
+```
+
+That is an APIController working and as you have seen there is a method in the @Path, as you can imagine it can be GET, POST, DELETE or whatever you want it to be.
+
+### More details
+There are a few things that must be known if you are going to work with all of this. The @Path method will be always overriden to GET if you are using a normal Controller, the method will be only listened to if you are using ApiControllers. And there are other things, those things are related to the Response object.
+The response object hold more properties than the returning response.
+- StatusCode, you can set the status code of the response, the default one is 200 but there are times when it will be changed to 404 or 500.
+- Redirect, this is an interesting one, you can tell a controller to do some actions and after that redirect to another path, this can be used if you want to do some logic in a base controller and after that go to another view.
+- CanContinue, this one will be ignored for now, we will return to it in the Filters.
+- ResponseType, you can ignore this one, it is automaticaly completed.
