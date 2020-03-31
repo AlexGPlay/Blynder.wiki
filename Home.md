@@ -8,3 +8,4 @@ Atrahasis is a front-end framework for Java. It allows the creation of applicati
 * Services
 * Repositories
 * Filters
+* Configurators
