@@ -6,6 +6,6 @@ Atrahasis is a front-end framework for Java. It allows the creation of applicati
 * [Beans](/AlexGPlay/Atrahasis/wiki/Beans)
 * [Controllers](/AlexGPlay/Atrahasis/wiki/Controllers)
 * [Services](/AlexGPlay/Atrahasis/wiki/Services)
-* Repositories
 * Filters
+* Repositories
 * Configurators
