@@ -48,3 +48,25 @@ public interface FooRepository extends HttpRepository{
 ```
 
 This method will hold all that information and will be sent as a POST petition. The data type of the annotations data must be the one given in the example.
+
+### Using it as a bean
+Now that we have the bean created we can use it from another bean, we are going to use it from a service so we can see how it works.
+
+```java
+@Service
+public class FooService{
+
+	@Autowired
+	private FooRepository repo;
+	
+	public Map<String,Object> getResponse() {
+		List<String> segments = new ArrayList<String>();
+		segments.add(String.valueOf(new Random().nextInt(150)+1));
+		HttpResponse response = repo.getPokemon(segments);
+		return response.toMap();
+	}
+	
+}
+```
+
+In this example we are requesting some information from the FooRepository and given that it is a json we can convert it into a map.
