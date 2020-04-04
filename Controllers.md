@@ -193,3 +193,30 @@ The response object hold more properties than the returning response.
 - Redirect, this is an interesting one, you can tell a controller to do some actions and after that redirect to another path, this can be used if you want to do some logic in a base controller and after that go to another view.
 - CanContinue, this one will be ignored for now, we will return to it in the Filters.
 - ResponseType, you can ignore this one, it is automaticaly completed.
+
+### Template engine
+There is also a built-in template engine for the HTML views, it is [Thymeleaf](https://github.com/thymeleaf), we can interact with it with the th tags and we can send variables into it using the Model class, this class can be requested in the parameters of the controller and it only stores a hash that will be later used.
+For example:
+
+```java
+public void fooMethod(Response response, Model model){
+  model.setVariable("foo","some data");
+  response.response("foo.html");
+}
+```
+
+That could be a controller method that does some things and then wants that the foo variable is rendered in the view, lets see how the view could be.
+
+```html
+<html>
+  <head>...</head>
+  <body>
+    ...
+      <p>The Foo variable holds the value:</p>
+      <p th:text=${foo}></p>
+    ...
+  </body>
+</html>
+```
+
+For more information about how to use Thymeleaf you should go their [documentation page](https://www.thymeleaf.org/documentation.html).
