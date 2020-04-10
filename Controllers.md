@@ -220,3 +220,15 @@ That could be a controller method that does some things and then wants that the 
 ```
 
 For more information about how to use Thymeleaf you should go their [documentation page](https://www.thymeleaf.org/documentation.html).
+
+### Window size
+As in the Model example, you can get a WindowSize object that allows you to change the size for a view, you just have to ask for it and set the size you want.
+
+```java
+public void fooMethod(Response response, WindowSize size){
+  size.setDimensions(500, 250);
+  response.response("foo.html");
+}
+```
+
+That way you can set a size that fits your view the most.
