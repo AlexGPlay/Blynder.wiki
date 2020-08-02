@@ -1,6 +1,6 @@
 ## What is a Bean
 
-A bean is a class that holds some code that can be reutilized. In Atrahasis all the base components are beans and it means that the instantation of the object is automatic.
+A bean is a class that holds some code that can be reutilized. In Blynder all the base components are beans and it means that the instantation of the object is automatic.
 
 ## How to use
 
