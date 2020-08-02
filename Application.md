@@ -6,7 +6,7 @@ The Application class is a static facade that allows the user to interact with t
 The Application has the entry point to the application in the launchApp method. This method has two signatures one wihtout parameters and one with a parameter of the interface IConfigurator, this one will be explained on its own in the Configurators page. If you want to start the app you have to invoke the launchApp method in your main.
 
 ```java
-import atrahasis.core.Application;
+import org.blynder.core.Application;
 
 public class MainClass {
 
